@@ -24,11 +24,15 @@ const Agence = () => {
     gsap.to(imageDivRef.current,{
       scrollTrigger:{
         trigger:imageDivRef.current,
-        markers:true,
         start:'top 17%',
         end:'top -100%',
-        scrub:true,
         pin:true,
+        pinSpacing:true,
+        pinReparent:true,
+        pinType:'transform',
+        scrub:1,
+        anticipatePin:1,
+        invalidateOnRefresh:true,
         
         onUpdate:function(elem){
           let imageIndex;
@@ -49,7 +53,7 @@ const Agence = () => {
 
   return (
     <div>
-      <div className="section1">
+      <div className="section1 py-1">
         <div ref={imageDivRef} className="h-80 absolute top-30 left-115 w-60 rounded-4xl overflow-hidden">
           <img
             ref={imageRef}
@@ -78,8 +82,32 @@ const Agence = () => {
           </div>
         </div>
       </div>
-      <div className="section2 h-screen">
-
+      <div className="section2 h-screen font-[font300] px-10 mt-20">
+        <div className="w-full mb-40 p-10 px-40 flex">
+          <div className="w-[33%] flex ">
+            <h2 className="font-semibold text-[18px]">Expertise</h2>
+          </div>
+          <div className="w-[50%]">
+            <h2 className="font-semibold text-[18px]">Stratégie</h2>
+            <h2 className="font-semibold text-[18px]">Publicité</h2>
+            <h2 className="font-semibold text-[18px]">Branding</h2>
+            <h2 className="font-semibold text-[18px]">Design</h2>
+            <h2 className="font-semibold text-[18px]">Contenu</h2>
+          </div>
+        </div>
+        <div className="w-full mb-40 p-10 px-40 flex justify-between gap-5">
+          <div>
+            <p className="text-[18px]">
+              Nos projets_ naissent dans l’humilité, grandissent dans la curiosité et vivent grâce à la créativité sous toutes ses formes.
+            </p>
+          </div>
+          <div>
+            <p className="text-[18px]">Notre création_ bouillonne dans un environnement où le talent a le goût d’exploser. Où on se sent libre d’être la meilleure version de soi-même.</p>
+          </div>
+          <div>
+            <p className="text-[18px]">Notre culture_ c’est l’ouverture aux autres. Point. Tout l’équipage participe à bâtir une agence dont on est fiers. </p>
+          </div>
+        </div>
       </div>
     </div>
   );
