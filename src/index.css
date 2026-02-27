@@ -7,3 +7,25 @@
   font-family: font500;
   src: url(../public/fonts/Lausanne-500.woff2);
 }
+
+.moveX{
+  animation-name: moveAnimation;
+  animation-duration: 10s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.moveLink{
+  opacity: 0;
+  transition: all ease 0.3s;
+}
+.link:hover .moveLink{
+  opacity: 1;
+}
+@keyframes moveAnimation{
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
